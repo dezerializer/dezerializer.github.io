@@ -163,9 +163,17 @@ test("cada perfil tiene ícono, enlace rel=me y etiqueta accesible", () => {
 });
 
 test("sin foto usa monograma; con foto usa imagen con texto alternativo", () => {
-  assert.ok(read("index.html").includes('class="monograma"'));
+  const sinFoto = renderIndex({ ...data, site: { ...data.site, avatar: null } });
+  assert.ok(sinFoto.includes('class="monograma"'));
   const conFoto = renderIndex({ ...data, site: { ...data.site, avatar: "/avatar.jpg" } });
   assert.match(conFoto, /<img src="\/avatar\.jpg" alt="Retrato de Daniel Escobar Rodríguez"/);
+});
+
+test("el retrato publicado es la foto de GitHub y existe en el repo", () => {
+  assert.equal(data.site.avatar, "/avatar.jpg");
+  assert.ok(readFileSync(join(ROOT, "avatar.jpg")).length > 0);
+  assert.match(read("index.html"), /<img src="\/avatar\.jpg" alt="Retrato de Daniel Escobar Rodríguez" width="184" height="184" \/>/);
+  assert.ok(!read("index.html").includes('class="monograma"'));
 });
 
 test("modo oscuro: botón oculto hasta que el script lo activa", () => {
