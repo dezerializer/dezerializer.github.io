@@ -1,0 +1,10 @@
+{
+  "name": "dezerializer.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Sitio personal estático de dezerializer. Sin dependencias.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test \"test/**/*.test.mjs\""
+  }
+}

@@ -1,0 +1,399 @@
+/*
+  dezerializer.github.io
+  Una sola pantalla: todo el fondo es el degradado verde (sin franjas blancas).
+  Texto blanco; verde matrix como acento (anillo del retrato, marcador del nombre,
+  resaltado de enlaces con tinta negra). Helvetica del sistema, sin descargas.
+*/
+
+:root {
+  --ink: #111111;
+  --green: #00ff41; /* verde matrix: fondo o trazo, nunca texto */
+
+  /* degradado: claro */
+  --hero-1: #002b1a;
+  --hero-2: #005a42;
+  /* degradado: oscuro */
+  --hero-1-dark: #00140b;
+  --hero-2-dark: #00372a;
+
+  --hero-text: #ffffff;
+  --hero-soft: #dcefe7;
+
+  --fondo-1: var(--hero-1);
+  --fondo-2: var(--hero-2);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+  --fondo-1: var(--hero-1-dark);
+  --fondo-2: var(--hero-2-dark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--fondo-1) 0%, var(--fondo-2) 100%);
+  color: var(--hero-text);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Montañas: dos capas translúcidas sobre todo el fondo */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background: rgba(255, 255, 255, 0.05);
+  clip-path: polygon(0 28%, 22% 12%, 46% 30%, 70% 10%, 100% 34%, 100% 100%, 0 100%);
+}
+
+body::after {
+  background: rgba(0, 0, 0, 0.12);
+  clip-path: polygon(0 62%, 28% 44%, 52% 64%, 78% 46%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.barra,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Enlaces */
+a {
+  color: var(--hero-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+  background: var(--green);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+/* Barra superior (transparente) */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.marca {
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.boton-icono {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hero-text);
+  cursor: pointer;
+}
+
+.boton-icono:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* Presentación */
+main {
+  display: flex;
+  flex: 1;
+}
+
+.hero {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 3rem;
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.perfil {
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  width: 11.5rem;
+  height: 11.5rem;
+  margin: 0 auto 1rem;
+}
+
+.avatar img,
+.monograma {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  object-fit: cover;
+  background: #001a0f;
+}
+
+.monograma {
+  font-size: 6.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  padding-bottom: 0.5rem;
+}
+
+.insignia {
+  position: absolute;
+  right: 0.1rem;
+  bottom: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #000;
+  color: var(--hero-text);
+}
+
+.insignia svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.nombre {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.handle {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.mark {
+  background: linear-gradient(transparent 82%, var(--green) 82%, var(--green) 97%, transparent 97%);
+  padding: 0 0.06em;
+}
+
+.cargo {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+
+.org {
+  margin: 0;
+}
+
+.lugar {
+  margin: 0.25rem 0 0;
+  color: var(--hero-soft);
+}
+
+.iconos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+
+.icono svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.sobre-mi h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.sobre-mi .h-menor {
+  margin-top: 2rem;
+  font-size: 1.375rem;
+}
+
+.bio {
+  margin: 0 0 1rem;
+  max-width: 40rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.experiencia {
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+  color: var(--hero-soft);
+  font-size: 1.125rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.28);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dos-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.dos-col .h-menor {
+  margin-top: 0;
+}
+
+.lista {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+}
+
+.lista li {
+  margin: 0.25rem 0;
+  color: var(--hero-soft);
+}
+
+.lista a {
+  color: var(--hero-soft);
+}
+
+/* Tablet y móvil */
+@media (max-width: 52rem) {
+  body {
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .sobre-mi {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 34rem) {
+  .dos-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .nav {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .marca {
+    font-size: 1.125rem;
+  }
+}
+
+/* Impresión */
+@media print {
+  body {
+    background: none;
+    color: #000;
+    min-height: 0;
+  }
+
+  body::before,
+  body::after,
+  .barra,
+  .boton,
+  .insignia {
+    display: none !important;
+  }
+
+  a,
+  .lista li,
+  .lista a,
+  .lugar,
+  .experiencia {
+    color: #000;
+  }
+}
